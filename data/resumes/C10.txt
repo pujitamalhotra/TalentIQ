@@ -1,0 +1,6 @@
+Business Analyst, insurance, 5 years.
+Wrote SQL queries to pull policy and claims data and built business analytics dashboards in Power BI.
+Reported weekly KPIs to senior management and identified drivers of customer churn.
+Gathered business requirements from underwriting, claims and IT teams and wrote user stories.
+Worked with stakeholders in finance and operations to agree reporting definitions.
+Completed a Google Data Analytics certificate.

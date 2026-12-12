@@ -1,0 +1,17 @@
+AI Product Manager
+
+About the role
+We are hiring an AI Product Manager to lead our machine-learning powered recommendation products, working closely with engineering, data science and commercial teams.
+
+ESSENTIAL REQUIREMENTS
+- Product strategy: define the vision and direction for data products
+- Roadmap ownership: own and prioritise the product roadmap
+- SQL for analysing product and customer data
+- Product analytics to measure adoption and retention
+- A/B testing to validate product decisions
+- Stakeholder management across engineering, design and business teams
+
+PREFERRED
+- Python for prototyping
+- Knowledge of LLM applications
+- Agile methodologies such as Scrum

@@ -1,0 +1,16 @@
+from_skill,to_skill,strength
+Business analytics,Product analytics,strong
+Data analysis,Product analytics,strong
+SQL,Data analysis,strong
+Client management,Stakeholder management,strong
+Collaboration,Stakeholder management,partial
+Prioritisation,Roadmap ownership,strong
+Project coordination,Roadmap ownership,partial
+Requirements gathering,Roadmap ownership,partial
+Market research,Product strategy,partial
+User research,Product strategy,partial
+Project coordination,Agile methodologies,partial
+Machine learning,LLM knowledge,partial
+Statistics,A/B testing,strong
+Digital marketing,A/B testing,partial
+Data analysis,Python,partial

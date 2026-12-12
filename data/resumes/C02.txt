@@ -1,0 +1,7 @@
+Product Manager, fintech payments, 4 years.
+Set the product strategy for a merchant onboarding product and presented it to the executive team.
+Maintained and prioritised the quarterly product roadmap with engineering leads.
+Used SQL and product analytics tools to track activation funnels and retention by cohort.
+Ran A/B tests on pricing pages that raised conversion by 9%.
+Aligned stakeholders across compliance, risk and customer support before each release.
+Worked in two-week sprints following Agile practices.

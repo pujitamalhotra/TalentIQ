@@ -1,0 +1,8 @@
+Senior Product Manager with 6 years of experience in data and AI products.
+Defined the product strategy for a machine-learning recommendation engine, growing weekly active users by 28%.
+Owned the product roadmap for a team of 12 engineers and prioritised features using RICE scoring.
+Wrote SQL queries daily to analyse funnel and retention data in product analytics dashboards.
+Designed and analysed A/B tests across checkout and onboarding flows.
+Managed stakeholders in engineering, design, legal and sales through weekly steering meetings.
+Prototyped an LLM based support assistant in Python using prompt engineering.
+Ran Scrum ceremonies for two squads.

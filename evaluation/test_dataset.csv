@@ -1,0 +1,13 @@
+candidate_id,relevance,note
+C01,2,strong - uses the exact terms
+C02,2,strong - uses the exact terms
+C03,2,strong - technical PM
+C04,2,strong - reworded (no keywords)
+C05,2,strong - reworded (no keywords)
+C06,1,partial - reworded and junior
+C07,0,weak - developer; mentions working with PMs
+C08,0,weak - marketing; does mention split testing of emails
+C09,0,weak - HR admin
+C10,1,transferable - business analyst
+C11,1,transferable - project coordinator
+C12,0,weak - keyword-stuffed skills line; no evidence

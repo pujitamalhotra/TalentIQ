@@ -1,0 +1,8 @@
+Head of Product at a B2B analytics startup, 7 years of experience.
+Decided which markets and customer segments our platform should target over the next three years and presented the long-term direction to the board.
+Decided what engineering would build each quarter and in what order, and said no to lower-value requests.
+Pulled customer usage data from our data warehouse with queries to measure feature adoption and drop-off.
+Compared two versions of the sign-up page on live traffic to see which converted better.
+Coordinated engineering, finance and legal teams to agree launch priorities and resolve conflicts.
+Worked in two-week delivery cycles with daily stand-ups.
+Wrote small scripts to automate weekly reporting.

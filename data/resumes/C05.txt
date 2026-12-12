@@ -1,0 +1,7 @@
+Product Lead, healthcare technology, 5 years.
+Shaped the three-year direction of our patient app by studying market trends and where competitors were heading.
+Chose and sequenced the features the team would deliver each quarter, balancing customer requests against technical effort.
+Queried our database directly to study how many patients returned after their first week and which screens they abandoned.
+Tested two onboarding designs with randomly split user groups and shipped the winner.
+Kept clinicians, engineers and the compliance team aligned on what we were building and why.
+Built a prototype that summarised clinical notes using a generative language model.

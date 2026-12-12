@@ -1,0 +1,6 @@
+Front-end Developer, 5 years of experience building web applications.
+Built responsive interfaces in React and TypeScript for a retail platform.
+Worked with product managers and designers to ship new features every sprint.
+Improved page load time by 40% by optimising bundle size.
+Wrote unit tests and maintained the CI pipeline.
+Mentored two junior developers.

@@ -1,0 +1,7 @@
+Group Product Manager and former data scientist, 8 years of experience.
+Built machine learning models in Python and scikit-learn before moving into product management.
+Led the product strategy and long-term roadmap for a search relevance platform.
+Wrote complex SQL for product analytics and designed controlled experiments with statistical analysis.
+Launched a generative AI feature using large language models and prompt engineering.
+Managed stakeholders in engineering, sales and finance and mentored four junior product managers.
+Introduced Scrum and quarterly planning across three teams.
