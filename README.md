@@ -16,9 +16,8 @@ Evidence-based talent matching: moves beyond keyword resume screening by matchin
 ## Run
 
 ```bash
-python -m venv .venv \\\&\\\& source .venv/bin/activate      # Windows: .venv\\\\Scripts\\\\activate
 pip install -r requirements.txt
-python evaluation/evaluate.py     # writes results/results.md
+python evaluation/evaluate.py
 streamlit run app.py
 ```
 
