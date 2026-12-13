@@ -22,31 +22,26 @@ streamlit run app.py
 ```
 
 ## Results
+12 synthetic resumes, labels written by the author. Semantic threshold 0.45 unless stated.
 
-Run on 12 synthetic resumes (labels written by the author). Semantic threshold 0.45 unless stated.
+| Method | Precision@5 | NDCG@10 |
+|:--|--:|--:|
+| Keyword baseline | 0.80 | 0.688 |
+| Semantic v1 | 1.00 | 0.989 |
+| Semantic + skills-list filter | 1.00 | 0.989 |
+| Hybrid v2 (keyword hit, else semantic; skills lists ignored) | 1.00 | 0.990 |
 
-|Method|Threshold|Precision@5|NDCG@10|
-|-|-|-:|-:|
-|Keyword baseline|-|0.80|0.688|
-|Semantic (MiniLM)|0.30|1.00|0.983|
-|Semantic (MiniLM)|0.35|0.80|0.959|
-|Semantic (MiniLM)|0.40|0.80|0.977|
-|Semantic (MiniLM)|0.45|1.00|0.989|
-|Semantic (MiniLM)|0.50|1.00|0.996|
-|Semantic (MiniLM)|0.55|1.00|0.994|
-
-Differences between thresholds are not meaningful at this sample size (one candidate moving changes the numbers). Full per-candidate output: `results/results.md`.
+The threshold sweep (0.30 to 0.55) is in `results/results.md`. NDCG@10 differences of about 0.01 between methods are noise at this sample size and swap order across thresholds.
 
 ### Failure analysis
-
-* **Where semantic helped:** reworded candidates moved up. C04 went from rank 10 (keyword) to 3, and C05 from 12 to 6.
-* **Keyword-stuffing:** the keyword baseline ranked C12 (a salesperson with a "Skills:" list and no real evidence) first. Semantic matching did not use that list as evidence and ranked C12 7th. This is one example, not a general guarantee.
-* **Semantic missed literal evidence:** at 0.45, C10 scored 0/100 despite the sentence "Wrote SQL queries", which scored only 0.42 similarity. The keyword method found it easily.
-* **False match:** C12 got a "Roadmap ownership" match at 0.48 from "Negotiated annual contracts with procurement teams". That is higher than C10's correct SQL match (0.42), so no single threshold separates the two.
-* **Metrics hid this:** ranking metrics measure order, not score quality, and C10 is only a partial-relevance candidate, so the failure barely moved NDCG.
-* **Transfer map:** it surfaced a strong transfer (business analytics to product analytics) for C10, but the hand-written "Data analysis to Python" rule is too generous.
-* **Caveats:** synthetic data, labels by the author, thresholds explored on the same data. Results are indicative only.
-* **Next step:** hybrid keyword + semantic evidence, discount comma-separated skills lines, re-run the same evaluation and report the result either way.
+- **Semantic helped on reworded text:** C04 moved from rank 10 (keyword) to 4 and C05 from 12 to 7.
+- **Keyword baseline failed on stuffing:** it ranked C12 (a salesperson with a "Skills:" list) first.
+- **v1 missed literal evidence:** C10 scored 0/100 despite "Wrote SQL queries" (similarity 0.42, below the 0.45 threshold).
+- **v2 hybrid fixed that:** C10 rose to 37/100, and exact-term evidence lifted C01 to C03 (e.g. C03 from 83 to 100). Ranking metrics barely moved, so the gain shows in score quality, not in these metrics.
+- **My hypothesis about the skills-list filter was wrong:** I expected it to fix C12, but C12's score stayed at 11. It came from a false "roadmap ownership" match (similarity 0.48) on "Negotiated annual contracts with procurement teams", not from the skills line.
+- **Still unresolved:** that false match, and C05 (strong, reworded) scores only 23, so C10 (partial) ranks above it.
+- **Caveats:** synthetic data, author-written labels, thresholds explored on the same data. Indicative only.
+- **Next:** a larger labelled set, a stricter per-requirement threshold, and a cross-encoder re-ranker for borderline matches.
 
 ## Method
 
