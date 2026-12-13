@@ -24,10 +24,17 @@ def load_transfer_map():
 def load_sample_resumes():
     return {p.stem: p.read_text() for p in sorted((DATA / "resumes").glob("*.txt"))}
 
-def split_sentences(text):
+SKILLS_LINE = re.compile(r"^\s*(key |core |technical )?(skills|technologies|competencies|tools)\s*:", re.I)
+
+def is_skills_list(sentence):
+    """A bare list of skills ('Skills: a, b, c') is a claim, not evidence of having used them."""
+    return bool(SKILLS_LINE.match(sentence)) or sentence.count(",") >= 5
+
+def split_sentences(text, drop_lists=False):
     parts = re.split(r"(?<=[.!?])\s+|\n+", text)
     parts = [p.strip(" -•*\t") for p in parts]
-    return [p for p in parts if len(p) > 15]
+    parts = [p for p in parts if len(p) > 15]
+    return [p for p in parts if not is_skills_list(p)] if drop_lists else parts
 
 
 # ---------- embeddings ----------
@@ -47,8 +54,8 @@ def skill_embeddings(tax, embedder):
 
 
 # ---------- skill profiles: skill -> (score, evidence sentence) ----------
-def keyword_profile(text, tax):
-    sents = split_sentences(text)
+def keyword_profile(text, tax, drop_lists=False):
+    sents = split_sentences(text, drop_lists)
     low_sents = [s.lower() for s in sents]
     out = {}
     for _, r in tax.iterrows():
@@ -62,16 +69,33 @@ def keyword_profile(text, tax):
                 break
     return out
 
-def semantic_profile(text, tax, embedder, skill_emb):
-    sents = split_sentences(text)
+def semantic_profile(text, tax, embedder, skill_emb, drop_lists=False):
+    sents = split_sentences(text, drop_lists)
     if not sents:
         return {s: (0.0, "") for s in tax.skill}
     sims = skill_emb @ embedder.encode(sents).T      # (skills x sentences) cosine similarities
     best = sims.argmax(axis=1)
     return {skill: (float(sims[i, best[i]]), sents[best[i]]) for i, skill in enumerate(tax.skill)}
 
+def hybrid_profile(text, tax, embedder, skill_emb):
+    """Keyword hit (exact term in a real sentence) wins; otherwise fall back to the best semantic match.
+    Skills-list lines are ignored by both."""
+    kw = keyword_profile(text, tax, drop_lists=True)
+    sem = semantic_profile(text, tax, embedder, skill_emb, drop_lists=True)
+    return {sk: (kw[sk] if kw[sk][0] >= KEYWORD_HIT else sem[sk]) for sk in tax.skill}
+
+MODES = ["keyword", "semantic", "semantic_filtered", "hybrid"]
+
 def build_profile(text, tax, mode, embedder=None, skill_emb=None):
-    return keyword_profile(text, tax) if mode == "keyword" else semantic_profile(text, tax, embedder, skill_emb)
+    if mode == "keyword":
+        return keyword_profile(text, tax)
+    if mode == "semantic":
+        return semantic_profile(text, tax, embedder, skill_emb)
+    if mode == "semantic_filtered":
+        return semantic_profile(text, tax, embedder, skill_emb, drop_lists=True)
+    if mode == "hybrid":
+        return hybrid_profile(text, tax, embedder, skill_emb)
+    raise ValueError(mode)
 
 
 # ---------- job requirements ----------

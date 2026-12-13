@@ -63,7 +63,6 @@ TR = [
 ("Machine learning","LLM knowledge","partial"),
 ("Statistics","A/B testing","strong"),
 ("Digital marketing","A/B testing","partial"),
-("Data analysis","Python","partial"),
 ]
 with open(D/"transfer_map.csv","w",newline="") as f:
     w = csv.writer(f); w.writerow(["from_skill","to_skill","strength"]); w.writerows(TR)

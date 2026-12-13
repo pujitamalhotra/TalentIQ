@@ -20,15 +20,15 @@ def get_skill_emb(_emb):
 
 @st.cache_data(show_spinner=False)
 def cached_profile(text, mode):
-    emb = get_embedder() if mode == "semantic" else None
-    se = get_skill_emb(emb) if mode == "semantic" else None
+    emb = get_embedder() if mode != "keyword" else None
+    se = get_skill_emb(emb) if mode != "keyword" else None
     return E.build_profile(text, tax, mode, emb, se)
 
 # ---------- sidebar ----------
 with st.sidebar:
     st.header("Settings")
-    mode_label = st.radio("Matching method", ["Semantic (embeddings)", "Keyword baseline"])
-    mode = "semantic" if mode_label.startswith("Semantic") else "keyword"
+    labels = {"Hybrid (v2, keyword + semantic)": "hybrid", "Semantic (v1)": "semantic", "Keyword baseline": "keyword"}
+    mode = labels[st.radio("Matching method", list(labels))]
     thr = st.slider("Semantic similarity threshold", 0.20, 0.70, E.DEFAULT_THRESHOLD, 0.01,
                     disabled=(mode == "keyword"),
                     help="Calibrate with evaluation/evaluate.py. Similarity is not proficiency.")

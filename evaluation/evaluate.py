@@ -42,9 +42,11 @@ def main(embedder=None):
 
     kres, krank = run("keyword", resumes, tax, reqs, embedder, skill_emb, E.KEYWORD_HIT)
     table = [("Keyword baseline", "-", precision_at_k(krank, rel), ndcg_at_k(krank, rel))]
-    for thr in [0.30, 0.35, 0.40, 0.45, 0.50, 0.55]:
-        _, r = run("semantic", resumes, tax, reqs, embedder, skill_emb, thr)
-        table.append(("Semantic (MiniLM)", f"{thr:.2f}", precision_at_k(r, rel), ndcg_at_k(r, rel)))
+    names = {"semantic": "Semantic (v1)", "semantic_filtered": "Semantic + skills-list filter", "hybrid": "Hybrid (v2)"}
+    for mode in ["semantic", "semantic_filtered", "hybrid"]:
+        for thr in [0.30, 0.35, 0.40, 0.45, 0.50, 0.55]:
+            _, r = run(mode, resumes, tax, reqs, embedder, skill_emb, thr)
+            table.append((names[mode], f"{thr:.2f}", precision_at_k(r, rel), ndcg_at_k(r, rel)))
     df = pd.DataFrame(table, columns=["Method", "Threshold", "Precision@5", "NDCG@10"]).round(3)
     lines += ["## Keyword vs semantic (threshold sweep)", "", df.to_markdown(index=False), "",
               "Caution: choosing the best threshold on the same 12 labels is tuning on the test set. "
@@ -52,10 +54,12 @@ def main(embedder=None):
 
     thr = E.DEFAULT_THRESHOLD
     sres, srank = run("semantic", resumes, tax, reqs, embedder, skill_emb, thr)
-    lines += [f"## Per-candidate ranks (semantic @ {thr})", "", "| Candidate | Label | Keyword rank | Semantic rank | Semantic score | Note |", "|---|---|---|---|---|---|"]
+    hres, hrank = run("hybrid", resumes, tax, reqs, embedder, skill_emb, thr)
+    lines += [f"## Per-candidate ranks (threshold {thr})", "",
+              "| Candidate | Label | Keyword rank | Semantic v1 rank | Hybrid v2 rank | v1 score | v2 score | Note |", "|---|---|---|---|---|---|---|---|"]
     notes = dict(zip(labels.candidate_id, labels.note))
     for c in sorted(resumes):
-        lines.append(f"| {c} | {rel[c]} | {krank.index(c)+1} | {srank.index(c)+1} | {sres[c]['total']:.0f} | {notes[c]} |")
+        lines.append(f"| {c} | {rel[c]} | {krank.index(c)+1} | {srank.index(c)+1} | {hrank.index(c)+1} | {sres[c]['total']:.0f} | {hres[c]['total']:.0f} | {notes[c]} |")
     lines += ["", "## Failure analysis (fill in after reading the table)", "",
               "- Which weak candidates (label 0) ranked in the top 5 under each method, and why? Check C07, C08, C12.",
               "- Which reworded strong candidates (C04, C05) did the keyword baseline miss?",
