@@ -1,5 +1,7 @@
 # TalentIQ
 
+**Live demo:** https://talentiq-talentmatch.streamlit.app/
+
 Evidence-based talent matching: moves beyond keyword resume screening by matching job requirements to **evidence sentences** in resumes using semantic embeddings, and explains every score.
 
 > Decision support only. Scores indicate competency alignment with a job description, not probability of job success. All demo data is synthetic.
